@@ -100,7 +100,7 @@ FROM public.ecr.aws/lambda/python:3.12 AS python3.12
 #   * Docker
 ENV TERRAFORM_VERSION="1.12.2"
 ENV AWS_CLI_VERSION="2.27.43"
-ENV TFLINT_VERSION="v0.53.0"  
+ENV TFLINT_VERSION="v0.66.0"  
 
 # CLI utilities/docker
 RUN dnf install -y gcc gcc-c++ git make unzip zip jq docker
