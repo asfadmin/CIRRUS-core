@@ -6,6 +6,12 @@
 
 * Update TEA to version 3.2.0 (https://github.com/asfadmin/thin-egress-app/releases/tag/tea-release.3.2.0)
 
+### CUMULUS-5867
+
+* Update Cumulus Core to version 22.5.0
+
+## Concumulus v0.0.110
+
 ### CUMULUS-5866
 
 * Update Cumulus Core to version 22.4.4
