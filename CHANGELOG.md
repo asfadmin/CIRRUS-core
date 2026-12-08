@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## Concumulus v0.0.112
+
+* Update Cumulus Core to version 22.5.1
+
+## Concumulus v0.0.111
+
 ### CUMULUS-5446 
 
 * Update TEA to version 3.2.0 (https://github.com/asfadmin/thin-egress-app/releases/tag/tea-release.3.2.0)
