@@ -1,26 +1,29 @@
 module "thin_egress_app" {
   source = "s3::https://s3.amazonaws.com/asf.public.code/thin-egress-app/tea-terraform-build.3.2.1.zip"
 
+  allowed_cors_origins               = var.thin_egress_allowed_cors_origins
   auth_base_url                      = var.urs_url
   bucket_map_file                    = local.bucket_map_key == null ? aws_s3_object.bucket_map_yaml[0].id : local.bucket_map_key
   bucketname_prefix                  = ""
   config_bucket                      = local.system_bucket
   cookie_domain                      = var.thin_egress_cookie_domain
-  allowed_cors_origins               = var.thin_egress_allowed_cors_origins
   domain_cert_arn                    = var.thin_egress_domain_cert_arn
   domain_name                        = var.distribution_url == null ? null : replace(replace(var.distribution_url, "/^https?:///", ""), "//$/", "")
   download_role_in_region_arn        = var.thin_egress_download_role_in_region_arn
   html_template_dir                  = var.html_template_dir
   jwt_algo                           = var.thin_egress_jwt_algo
   jwt_secret_name                    = local.thin_egress_jwt_secret_name
-  lambda_timeout                     = var.thin_egress_lambda_timeout
   lambda_code_dependency_archive_key = var.thin_egress_lambda_code_dependency_archive_key
+  lambda_memory                      = var.thin_egress_lambda_memory
+  lambda_timeout                     = var.thin_egress_lambda_timeout
   log_api_gateway_to_cloudwatch      = var.log_api_gateway_to_cloudwatch
   permissions_boundary_name          = "NGAPShRoleBoundary"
   private_vpc                        = data.aws_vpc.application_vpcs.id
   s3credentials_endpoint             = var.s3credentials_endpoint
+  session_ttl                        = var.thin_egress_session_ttl
   stack_name                         = local.tea_stack_name
   stage_name                         = local.tea_stage_name
+  suppress_head_check                = var.thin_egress_suppress_head_check
   urs_auth_creds_secret_name         = aws_secretsmanager_secret.thin_egress_urs_creds.name
   use_cors                           = var.use_cors
   vpc_subnet_ids                     = data.aws_subnets.subnet_ids.ids
