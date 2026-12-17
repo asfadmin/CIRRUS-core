@@ -421,10 +421,28 @@ variable "thin_egress_lambda_code_dependency_archive_key" {
   description = "S3 Key of packaged python modules for lambda dependency layer."
 }
 
+variable "thin_egress_lambda_memory" {
+  type        = number
+  default     = 1792
+  description = "The amount of memory available to the function during execution. Must be multiple of 64. Minimum: 128. Max: 3008"
+}
+
 variable "thin_egress_lambda_timeout" {
   type        = number
   default     = 6
   description = "Timeout in seconds for thin egress lambda."
+}
+
+variable "thin_egress_session_ttl" {
+  type        = number
+  default     = null
+  description = "Time to live for auth session, in hours."
+}
+
+variable "thin_egress_suppress_head_check" {
+  type        = bool
+  default     = false
+  description = "Do not validate if a file exists before creating pre-signed URL."
 }
 
 variable "egress_lambda_log_retention_days" {
