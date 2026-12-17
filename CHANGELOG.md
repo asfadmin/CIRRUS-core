@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## v21.3.3.2
+* Add `thin_egress_lambda_memory`, `thin_egress_session_ttl`, and `thin_egress_suppress_head_check` variables for TEA 
+
 ## v21.3.3.1
 * Add dynamic_throttled_queues
 * Add docker to shell container, update outputs to add send_pan_task
