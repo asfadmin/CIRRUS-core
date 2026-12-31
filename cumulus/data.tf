@@ -39,13 +39,6 @@ data "aws_ssm_parameter" "ecs_image_id" {
   name = "/ngap/amis/image_id_ecs_al2023_x86"
 }
 
-data "terraform_remote_state" "orca" {
-  count     = var.use_orca == true ? 1 : 0
-  backend   = "s3"
-  workspace = var.DEPLOY_NAME
-  config    = local.orca_remote_state_config
-}
-
 data "aws_secretsmanager_secret_version" "configuration_secret" {
   count     = var.configuration_secret != null ? 1 : 0
   secret_id = var.configuration_secret
